@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A clean weather dashboard built with HTML, CSS and JavaScript.">
+  <title>Weatherly — Weather Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Weatherly home">
+        <span class="brand-mark">☁</span>
+        <span>Weatherly</span>
+      </a>
+      <div class="unit-toggle" role="group" aria-label="Temperature unit">
+        <button class="unit-btn active" data-unit="celsius">°C</button>
+        <button class="unit-btn" data-unit="fahrenheit">°F</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="eyebrow">LIVE WEATHER</p>
+          <h1>Know your weather.<br><span>Plan your day.</span></h1>
+          <p class="hero-copy">Search for any city and get a simple, useful weather overview.</p>
+        </div>
+        <form id="search-form" class="search" autocomplete="off">
+          <span>⌕</span>
+          <input id="city-input" type="search" placeholder="Search a city..." aria-label="City name" required>
+          <button type="submit">Search</button>
+        </form>
+      </section>
+
+      <div id="status" class="status" aria-live="polite"></div>
+
+      <section id="weather-content" class="weather-content hidden">
+        <div class="dashboard-grid">
+          <article class="card current-card">
+            <div class="card-heading">
+              <div>
+                <p class="muted">CURRENT WEATHER</p>
+                <h2 id="location-name">Baku, Azerbaijan</h2>
+              </div>
+              <span id="weather-icon" class="weather-icon">☀️</span>
+            </div>
+            <div class="temperature-row">
+              <span id="temperature">--</span><sup>°</sup>
+              <div>
+                <strong id="condition">Clear</strong>
+                <span id="feels-like">Feels like --°</span>
+              </div>
+            </div>
+            <div class="range">
+              <span>Low <b id="low-temp">--°</b></span>
+              <div class="range-line"><i id="range-fill"></i></div>
+              <span>High <b id="high-temp">--°</b></span>
+            </div>
+          </article>
+
+          <article class="card details-card">
+            <div class="card-heading">
+              <div>
+                <p class="muted">TODAY'S DETAILS</p>
+                <h2>At a glance</h2>
+              </div>
+            </div>
+            <div class="details-grid">
+              <div class="detail"><span>💧</span><div><small>Humidity</small><strong id="humidity">--%</strong></div></div>
+              <div class="detail"><span>💨</span><div><small>Wind</small><strong id="wind">--</strong></div></div>
+              <div class="detail"><span>◉</span><div><small>Pressure</small><strong id="pressure">--</strong></div></div>
+              <div class="detail"><span>👁</span><div><small>Visibility</small><strong id="visibility">--</strong></div></div>
+            </div>
+          </article>
+
+          <article class="card sun-card">
+            <div class="card-heading">
+              <div>
+                <p class="muted">DAYLIGHT</p>
+                <h2>Sunrise & sunset</h2>
+              </div>
+            </div>
+            <div class="sun-times">
+              <div><span class="sun-symbol">🌅</span><small>Sunrise</small><strong id="sunrise">--:--</strong></div>
+              <div class="sun-path"><span></span></div>
+              <div><span class="sun-symbol">🌇</span><small>Sunset</small><strong id="sunset">--:--</strong></div>
+            </div>
+          </article>
+
+          <article class="card forecast-card">
+            <div class="card-heading">
+              <div>
+                <p class="muted">5-DAY FORECAST</p>
+                <h2>Coming up</h2>
+              </div>
+            </div>
+            <div id="forecast" class="forecast-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="bottom-grid">
+        <article class="card recent-card">
+          <div class="card-heading">
+            <div>
+              <p class="muted">RECENT SEARCHES</p>
+              <h2>Jump back in</h2>
+            </div>
+            <button id="clear-history" class="text-button">Clear</button>
+          </div>
+          <div id="history" class="history-list">
+            <span class="empty">No searches yet.</span>
+          </div>
+        </article>
+
+        <article class="card tip-card">
+          <span class="tip-icon">✦</span>
+          <p class="muted">WEATHER TIP</p>
+          <h2 id="weather-tip">Check the forecast before you head out.</h2>
+          <p>Small planning decisions can make a big difference to your day.</p>
+        </article>
+      </section>
+    </main>
+
+    <footer>
+      <span>Weatherly</span>
+      <span>Built with HTML · CSS · JavaScript</span>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
